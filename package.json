@@ -1,0 +1,49 @@
+{
+  "name": "stream-chat-overlay",
+  "version": "0.1.0",
+  "description": "Free Twitch chat overlay for OBS: 7TV, BetterTTV and FrankerFaceZ emotes, fade-out, bot and command filters, themes. No login, no install - paste a link into a Browser Source.",
+  "keywords": [
+    "twitch",
+    "chat",
+    "overlay",
+    "obs",
+    "streaming",
+    "7tv",
+    "bttv",
+    "ffz",
+    "emotes",
+    "browser-source",
+    "widget",
+    "streamer"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z00mggwp/stream-chat-overlay.git"
+  },
+  "bugs": "https://github.com/z00mggwp/stream-chat-overlay/issues",
+  "homepage": "https://z00mggwp.github.io/stream-chat-overlay/",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "dev": "tsup --watch"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

@@ -1,0 +1,241 @@
+:root {
+  --size: 22px;
+  --font: 'Inter', system-ui;
+  --bg: rgba(14, 14, 20, 0.78);
+  --fg: #f4f4f6;
+  --muted: rgba(244, 244, 246, 0.62);
+  --line: rgba(255, 255, 255, 0.08);
+  --mention: #ffd166;
+  --event: #9146ff;
+  --radius: 10px;
+  --gap: 6px;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: rgba(255, 255, 255, 0.92);
+  --fg: #14141a;
+  --muted: rgba(20, 20, 26, 0.6);
+  --line: rgba(0, 0, 0, 0.08);
+  --mention: #b45309;
+}
+[data-theme='clear'] {
+  --bg: transparent;
+  --line: transparent;
+}
+[data-theme='compact'] {
+  --bg: transparent;
+  --gap: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+body {
+  font: 500 var(--size) / 1.35 var(--font);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+#chat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--gap);
+  padding: 12px;
+}
+[data-direction='down'] #chat {
+  justify-content: flex-start;
+}
+
+.msg {
+  padding: 0.35em 0.6em;
+  background: var(--bg);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  animation: in-slide 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+[data-theme='clear'] .msg,
+[data-theme='compact'] .msg {
+  padding: 0.1em 0;
+  text-shadow:
+    0 0 3px rgba(0, 0, 0, 0.95),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+}
+[data-theme='compact'] .msg {
+  font-size: 0.85em;
+}
+
+/* bubble: the name sits above the message like a chat app */
+[data-theme='bubble'] .msg {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 4px 18px 18px 18px;
+  padding: 0.45em 0.8em 0.55em;
+  border-left: 3px solid var(--name);
+}
+[data-theme='bubble'] .colon {
+  display: none;
+}
+[data-theme='bubble'] .meta {
+  font-size: 0.72em;
+}
+
+.msg.out {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+[data-animation='fade'] .msg {
+  animation-name: in-fade;
+}
+[data-animation='pop'] .msg {
+  animation-name: in-pop;
+}
+[data-animation='none'] .msg {
+  animation: none;
+}
+@keyframes in-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes in-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes in-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.meta {
+  white-space: nowrap;
+}
+.name {
+  color: var(--name);
+  font-weight: 800;
+}
+.colon {
+  color: var(--muted);
+}
+.action .text {
+  color: var(--name);
+  font-style: italic;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.25em;
+  vertical-align: -0.14em;
+  border-radius: 3px;
+  color: #fff;
+}
+.badge svg {
+  width: 0.72em;
+  height: 0.72em;
+}
+.badge-broadcaster {
+  background: #e91916;
+}
+.badge-moderator {
+  background: #00ad03;
+}
+.badge-vip {
+  background: #e005b9;
+}
+.badge-subscriber,
+.badge-founder {
+  background: #8205b4;
+}
+.badge-staff {
+  background: #000;
+}
+
+.emote {
+  height: 1.6em;
+  vertical-align: middle;
+  margin: -0.3em 0.05em;
+}
+.emote-only .emote {
+  height: 2.6em;
+  margin: 0.05em 0.1em;
+}
+.emote-stack {
+  display: inline-grid;
+  vertical-align: middle;
+}
+.emote-stack > .emote {
+  grid-area: 1 / 1;
+  justify-self: center;
+  align-self: center;
+}
+
+.mention {
+  color: var(--mention);
+  font-weight: 700;
+}
+.reply {
+  font-size: 0.7em;
+  color: var(--muted);
+  margin-bottom: 0.1em;
+}
+
+.first {
+  box-shadow: inset 3px 0 0 #00d1ff;
+}
+.event {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--event) 40%, transparent), var(--bg));
+  border: 1px solid color-mix(in srgb, var(--event) 60%, transparent);
+}
+.event-head {
+  font-size: 0.85em;
+}
+.event-tag {
+  display: inline-block;
+  padding: 0 0.45em;
+  margin-right: 0.3em;
+  border-radius: 4px;
+  background: var(--event);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cheer {
+  box-shadow: inset 3px 0 0 #ffb000;
+}
+
+.status {
+  align-self: flex-start;
+  padding: 0.4em 0.7em;
+  border-radius: var(--radius);
+  background: rgba(14, 14, 20, 0.85);
+  color: #f4f4f6;
+  font-size: 16px;
+}
+.status.error {
+  background: #8b1111;
+}

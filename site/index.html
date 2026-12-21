@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Twitch chat overlay for OBS — free, no login</title>
+    <meta name="description" content="Free Twitch chat overlay for OBS with 7TV, BetterTTV and FrankerFaceZ emotes. Pick a style, copy the link, paste it into a Browser Source." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0c0c10;
+        --panel: #15151c;
+        --line: #26262f;
+        --fg: #ededf1;
+        --muted: #8e8e9a;
+        --accent: #9146ff;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 15px/1.5 Inter, system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .mark {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px 6px 6px 1px;
+        background: var(--accent);
+      }
+      header b {
+        letter-spacing: -0.01em;
+      }
+      header a {
+        margin-left: auto;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      header a:hover {
+        color: var(--fg);
+      }
+      .wrap {
+        display: grid;
+        grid-template-columns: minmax(320px, 420px) 1fr;
+        gap: 28px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 32px 28px 60px;
+        align-items: start;
+      }
+      h1 {
+        font-size: 34px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin: 0 0 8px;
+      }
+      .lede {
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      form {
+        display: grid;
+        gap: 16px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      label small {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--fg);
+        font: inherit;
+      }
+      input:focus,
+      select:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .checks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 12px;
+      }
+      .checks label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      }
+      .checks input {
+        width: auto;
+        accent-color: var(--accent);
+      }
+      fieldset {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        margin: 0;
+      }
+      legend {
+        padding: 0 6px;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .stage {
+        position: sticky;
+        top: 20px;
+      }
+      .scene {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(circle at 70% 30%, #2b1c4d, transparent 60%),
+          linear-gradient(135deg, #1a1f2e, #0e1118);
+      }
+      .scene iframe {
+        position: absolute;
+        left: 2.5%;
+        bottom: 4%;
+        width: 450px;
+        height: 800px;
+        border: 0;
+        color-scheme: normal;
+        transform-origin: bottom left;
+        transform: scale(var(--k, 0.4));
+      }
+      .scene .tag {
+        position: absolute;
+        right: 12px;
+        top: 10px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+      }
+      .link {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .link input {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 13px;
+      }
+      button {
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font: 600 14px Inter, system-ui;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      ol {
+        color: var(--muted);
+        padding-left: 18px;
+      }
+      ol b {
+        color: var(--fg);
+      }
+      @media (max-width: 860px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="mark" aria-hidden="true"></span><b>stream-chat-overlay</b>
+      <a href="https://github.com/z00mggwp/stream-chat-overlay">GitHub</a>
+    </header>
+    <div class="wrap">
+      <section>
+        <h1>Your Twitch chat, on stream.</h1>
+        <p class="lede">7TV, BetterTTV and FFZ emotes, bot and command filters, five styles. Free, no login, nothing to install.</p>
+        <form id="form" autocomplete="off">
+          <label>Twitch channel <input id="channel" placeholder="yourchannel" required pattern="[A-Za-z0-9_]{2,25}" /></label>
+          <fieldset>
+            <legend>Look</legend>
+            <div class="row">
+              <label>Style
+                <select id="theme">
+                  <option value="dark">Dark cards</option>
+                  <option value="bubble">Bubbles</option>
+                  <option value="clear">Clear (text only)</option>
+                  <option value="compact">Compact</option>
+                  <option value="light">Light cards</option>
+                </select>
+              </label>
+              <label>Font
+                <select id="font">
+                  <option>Inter</option><option>Roboto</option><option>Poppins</option><option>Nunito</option><option>Barlow</option><option>Rubik</option><option>Press Start 2P</option><option>Comic Neue</option><option>JetBrains Mono</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>Text size <small id="sizeOut">22 px</small><input id="size" type="range" min="12" max="40" value="22" /></label>
+              <label>Animation
+                <select id="animation"><option value="slide">Slide in</option><option value="fade">Fade in</option><option value="pop">Pop</option><option value="none">None</option></select>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Behaviour</legend>
+            <div class="row">
+              <label>Hide after <small>seconds, 0 = never</small><input id="fade" type="number" min="0" max="600" value="0" /></label>
+              <label>Max messages<input id="max" type="number" min="1" max="200" value="30" /></label>
+            </div>
+            <div class="checks" style="margin-top: 12px">
+              <label><input type="checkbox" id="badges" checked /> Role badges</label>
+              <label><input type="checkbox" id="events" checked /> Subs &amp; raids</label>
+              <label><input type="checkbox" id="hidebots" checked /> Hide bots</label>
+              <label><input type="checkbox" id="hidecmd" checked /> Hide !commands</label>
+              <label><input type="checkbox" id="hidelinks" /> Hide links</label>
+              <label><input type="checkbox" id="down" /> Newest on top</label>
+            </div>
+            <label style="margin-top: 12px">Also hide these users <small>comma separated</small><input id="hide" placeholder="mybot, anotherbot" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Emotes</legend>
+            <div class="checks">
+              <label><input type="checkbox" id="e7tv" checked /> 7TV</label>
+              <label><input type="checkbox" id="ebttv" checked /> BetterTTV</label>
+              <label><input type="checkbox" id="effz" checked /> FrankerFaceZ</label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+      <section class="stage">
+        <div class="scene">
+          <span class="tag">PREVIEW · SAMPLE MESSAGES</span>
+          <iframe id="preview" title="Overlay preview"></iframe>
+        </div>
+        <div class="link">
+          <input id="url" readonly aria-label="Overlay link" />
+          <button id="copy" type="button" disabled>Copy link</button>
+        </div>
+        <ol>
+          <li>Enter your channel and pick a style, then <b>Copy link</b>.</li>
+          <li>In OBS: <b>Sources → + → Browser</b>, paste the link, size <b>450 × 800</b>.</li>
+          <li>Done. Chat shows up as people type. Bans and deleted messages disappear too.</li>
+        </ol>
+      </section>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const base = new URL('overlay.html', location.href).href;
+      let timer;
+      function params(forPreview) {
+        const p = new URLSearchParams();
+        p.set('channel', $('channel').value.trim().toLowerCase() || 'demo');
+        const set = (k, v, d) => {
+          if (String(v) !== String(d)) p.set(k, v);
+        };
+        set('theme', $('theme').value, 'dark');
+        set('font', $('font').value, 'Inter');
+        set('size', $('size').value, 22);
+        set('animation', $('animation').value, 'slide');
+        set('fade', $('fade').value || 0, 0);
+        set('max', $('max').value || 30, 30);
+        if (!$('badges').checked) p.set('badges', '0');
+        if (!$('events').checked) p.set('events', '0');
+        if (!$('hidebots').checked) p.set('bots', '1');
+        if (!$('hidecmd').checked) p.set('commands', '1');
+        if ($('hidelinks').checked) p.set('links', '0');
+        if ($('down').checked) p.set('direction', 'down');
+        const hide = $('hide').value.replace(/\s+/g, '');
+        if (hide) p.set('hide', hide);
+        const em = ['7tv', 'bttv', 'ffz'].filter((e) => $('e' + e).checked).join(',');
+        set('emotes', em || 'none', '7tv,bttv,ffz');
+        if (forPreview) p.set('demo', '1');
+        return p;
+      }
+      function update() {
+        $('sizeOut').textContent = $('size').value + ' px';
+        const ok = /^[A-Za-z0-9_]{2,25}$/.test($('channel').value.trim());
+        $('url').value = ok ? base + '?' + params(false) : '';
+        $('copy').disabled = !ok;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($('preview').src = base + '?' + params(true)), 250);
+      }
+      $('form').addEventListener('input', update);
+      $('copy').addEventListener('click', async () => {
+        await navigator.clipboard.writeText($('url').value);
+        $('copy').textContent = 'Copied ✓';
+        setTimeout(() => ($('copy').textContent = 'Copy link'), 1500);
+      });
+      // the iframe renders at the real OBS size (450 x 800) and is scaled to fit the 1080p scene
+      const fit = () => {
+        const h = document.querySelector('.scene').clientHeight;
+        document.querySelector('.scene').style.setProperty('--k', ((h * 0.92) / 1080).toFixed(4));
+      };
+      addEventListener('resize', fit);
+      fit();
+      update();
+    </script>
+  </body>
+</html>
